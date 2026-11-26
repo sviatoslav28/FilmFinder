@@ -16,6 +16,10 @@ async function initializeCatalog() {
         staticCatalog = await response.json();
     } catch (error) {
         console.info('Using the Flask API for recommendations.');
+        if (window.location.hostname.endsWith('github.io')) {
+            document.getElementById('search-hint').textContent = 'Movie data is still loading. Please refresh this page shortly.';
+            return;
+        }
     }
     loadSuggestions();
 }
@@ -79,6 +83,9 @@ movieForm.addEventListener('submit', async (event) => {
             const match = staticCatalog.find((item) => item.title.toLocaleLowerCase() === movie.toLocaleLowerCase());
             data = { recommendations: match?.recommendations || [] };
         } else {
+            if (window.location.hostname.endsWith('github.io')) {
+                throw new Error('The movie list did not load. Refresh this page and try again.');
+            }
             const response = await fetch('/recommend', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
