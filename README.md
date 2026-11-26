@@ -20,7 +20,7 @@ FilmFinder recommends five movies similar to a title you choose. It uses a conte
    py -m pip install -r requirements.txt
    ```
 
-3. Download `tmdb_5000_movies.csv` and `tmdb_5000_credits.csv` from the [TMDB 5000 Movie Dataset on Kaggle](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata). Put both files in the `data` folder.
+3. The two dataset CSV files are included in `data/`.
 4. Build the local recommendation files:
 
    ```powershell
@@ -36,12 +36,18 @@ FilmFinder recommends five movies similar to a title you choose. It uses a conte
 
 7. Open <http://127.0.0.1:5000>.
 
+## Deploy on GitHub Pages
+
+The GitHub Actions workflow builds a static recommendations file from the CSVs, then publishes the website. In the repository, open **Settings → Pages** and set the build source to **GitHub Actions**. After pushing to `main`, wait for the **Deploy GitHub Pages** workflow to finish. The site will appear at <https://sviatoslav28.github.io/FilmFinder/>.
+
+GitHub Pages cannot run Flask or Python. The workflow prepares movie recommendations ahead of time, so visitors need no separate server. Poster images load from TMDB without an API key.
+
+Generated `.pkl` model files stay out of Git; `similarity.pkl` is about 185 MB, above GitHub's 100 MiB limit for regular Git files. [GitHub file limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
+
 ## GitHub notes
 
-The downloaded CSV files and generated `.pkl` model files are excluded from Git. The similarity matrix is about 185 MB, above GitHub's 100 MiB limit for regular Git files. Run `py build_model.py` after downloading the CSVs to recreate it locally. [GitHub file limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
-
-Keep `.env` private. Commit `.env.example` as the safe configuration template.
+The dataset is included publicly in this repository. Kaggle lists its license as “Other (specified in description),” so check dataset terms before redistribution or commercial use. Keep `.env` private. Commit `.env.example` as the safe configuration template.
 
 ## TMDB attribution
 
-This project uses the TMDB API for movie posters. It is not endorsed or certified by TMDB. Review TMDB's current [API terms and attribution requirements](https://developer.themoviedb.org/docs/faq) before publishing or deploying the site.
+This project uses movie poster images hosted by TMDB. It is not endorsed or certified by TMDB. Review TMDB's current [API terms and attribution requirements](https://developer.themoviedb.org/docs/faq) before publishing or deploying the site.

@@ -14,7 +14,6 @@ movie_dict.pkl
 similarity.pkl
 
 # Downloaded TMDB data
-/data/*.csv
 /tmdb_5000_credits.csv/
 /tmdb_5000_movies.csv/
 

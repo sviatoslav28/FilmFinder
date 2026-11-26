@@ -7,8 +7,34 @@ const resultsDiv = document.getElementById('results');
 const resultsTitle = document.getElementById('results-title');
 let suggestionTimer;
 let searchController;
+let staticCatalog;
+
+async function initializeCatalog() {
+    try {
+        const response = await fetch(new URL('./static/recommendations.json', document.baseURI));
+        if (!response.ok) throw new Error('Static recommendations are not available.');
+        staticCatalog = await response.json();
+    } catch (error) {
+        console.info('Using the Flask API for recommendations.');
+    }
+    loadSuggestions();
+}
 
 async function loadSuggestions(query = '') {
+    if (staticCatalog) {
+        const normalizedQuery = query.toLocaleLowerCase();
+        const titles = staticCatalog
+            .filter((movie) => movie.title.toLocaleLowerCase().includes(normalizedQuery))
+            .slice(0, 10)
+            .map((movie) => movie.title);
+        datalist.replaceChildren(...titles.map((title) => {
+            const option = document.createElement('option');
+            option.value = title;
+            return option;
+        }));
+        return;
+    }
+
     if (searchController) searchController.abort();
     searchController = new AbortController();
 
@@ -48,13 +74,19 @@ movieForm.addEventListener('submit', async (event) => {
     recommendBtn.disabled = true;
 
     try {
-        const response = await fetch('/recommend', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ movie })
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Recommendations are unavailable right now.');
+        let data;
+        if (staticCatalog) {
+            const match = staticCatalog.find((item) => item.title.toLocaleLowerCase() === movie.toLocaleLowerCase());
+            data = { recommendations: match?.recommendations || [] };
+        } else {
+            const response = await fetch('/recommend', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ movie })
+            });
+            data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Recommendations are unavailable right now.');
+        }
 
         resultsDiv.replaceChildren();
         if (!data.recommendations?.length) {
@@ -71,10 +103,10 @@ movieForm.addEventListener('submit', async (event) => {
 
             const poster = document.createElement('img');
             poster.className = 'poster-img';
-            poster.src = item.poster;
+            poster.src = item.poster || new URL('./static/no-poster.svg', document.baseURI);
             poster.alt = `Poster for ${item.title}`;
             poster.loading = 'lazy';
-            poster.onerror = () => { poster.src = '/static/no-poster.svg'; };
+            poster.onerror = () => { poster.src = new URL('./static/no-poster.svg', document.baseURI); };
 
             const info = document.createElement('div');
             info.className = 'movie-info';
@@ -98,4 +130,4 @@ movieForm.addEventListener('submit', async (event) => {
     }
 });
 
-loadSuggestions();
+initializeCatalog();
