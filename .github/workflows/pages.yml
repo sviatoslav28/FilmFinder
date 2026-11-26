@@ -25,6 +25,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python build_model.py
       - run: python export_static.py
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
       - name: Prepare site files
         run: |
           mkdir -p _site/static

@@ -38,7 +38,7 @@ FilmFinder recommends five movies similar to a title you choose. It uses a conte
 
 ## Deploy on GitHub Pages
 
-The GitHub Actions workflow builds a static recommendations file from the CSVs, then publishes the website. In the repository, open **Settings → Pages** and set the build source to **GitHub Actions**. After pushing to `main`, wait for the **Deploy GitHub Pages** workflow to finish. The site will appear at <https://sviatoslav28.github.io/FilmFinder/>.
+The GitHub Actions workflow builds a static recommendations file from the CSVs, then publishes the website. Add `TMDB_API_KEY` as a repository Actions secret to include movie posters. In the repository, open **Settings → Pages** and set the build source to **GitHub Actions**. After pushing to `main`, wait for the **Deploy GitHub Pages** workflow to finish. The site will appear at <https://sviatoslav28.github.io/FilmFinder/>.
 
 GitHub Pages cannot run Flask or Python. The workflow prepares movie recommendations ahead of time, so visitors need no separate server. Poster images load from TMDB without an API key.
 
