@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Generated recommendation models
+movie_dict.pkl
+similarity.pkl
+
+# Downloaded TMDB data
+/data/*.csv
+/tmdb_5000_credits.csv/
+/tmdb_5000_movies.csv/
+
+# Unrelated local file
+/static/1.py

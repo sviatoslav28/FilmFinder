@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07111f">
+    <meta name="description" content="Find your next movie from a film you already love.">
+    <title>FilmFinder — Find your next favorite</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg', v='1') }}">
+    <link rel="preconnect" href="https://image.tmdb.org">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='4') }}">
+    <script src="{{ url_for('static', filename='script.js', v='3') }}" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="FilmFinder home"><span class="brand-mark" aria-hidden="true"><span>F</span></span> FilmFinder</a>
+        <span class="creator-credit">CREATED BY SVIATOSLAV BAYER</span>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="page-title">
+            <p class="eyebrow">A BETTER WAY TO PICK A MOVIE</p>
+            <h1 id="page-title">Love a film?<br><span>Find its next.</span></h1>
+            <p class="hero-copy">Tell one movie you love. I’ll try finding five stories with the same kind of magic.</p>
+
+            <form id="movie-form" class="search-box" role="search">
+                <label class="visually-hidden" for="movie-input">Movie you love</label>
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="movie-input" name="movie" type="search" list="movies-list" placeholder="Try “The Dark Knight”" autocomplete="off" aria-describedby="search-hint" required>
+                <datalist id="movies-list"></datalist>
+                <button id="recommend-btn" type="submit"><span>Find films</span><span aria-hidden="true">↗</span></button>
+            </form>
+            <p id="search-hint" class="search-hint">Pick a title from the suggestions for the best match.</p>
+        </section>
+
+        <section id="results-section" class="results-section" aria-live="polite" aria-busy="false" hidden>
+            <div class="results-heading">
+                <div><p class="eyebrow">HANDPICKED FOR YOUR TASTE</p><h2 id="results-title">Your next watch</h2></div>
+                <span class="results-count">5 FILMS</span>
+            </div>
+            <div id="results" class="results-grid"></div>
+        </section>
+
+        <section class="how-it-works" aria-label="How it works">
+            <span class="step"><span>01</span> Pick a movie</span><span class="step-line" aria-hidden="true"></span>
+            <span class="step"><span>02</span> Find your match</span><span class="step-line" aria-hidden="true"></span>
+            <span class="step"><span>03</span> Choose your next watch</span>
+        </section>
+    </main>
+
+    <footer>
+        <span>POWERED WITH PYTHON BACKEND</span>
+        <nav class="social-links" aria-label="Social profiles">
+            <a href="https://github.com/sviatoslav28" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/sviatoslav-bayer-14a90134a/?isSelfProfile=true" target="_blank" rel="noreferrer">LinkedIn</a>
+        </nav>
+    </footer>
+</body>
+</html>
